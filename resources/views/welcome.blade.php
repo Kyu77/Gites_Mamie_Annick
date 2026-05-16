@@ -3,10 +3,16 @@
 @section('title', 'Nos gîtes')
 
 @section('content')
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {{-- Hero accueillant --}}
-        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-rose-50 via-white to-amber-50 dark:from-rose-950/30 dark:via-[#0a0a0a] dark:to-amber-950/30 border border-gray-100 dark:border-gray-800 shadow-sm">
-            <div class="absolute inset-0 opacity-70 pointer-events-none" style="background-image: radial-gradient(circle at 20% 20%, rgba(245,158,11,0.25), transparent 40%), radial-gradient(circle at 80% 30%, rgba(244,63,94,0.18), transparent 40%), radial-gradient(circle at 50% 90%, rgba(59,130,246,0.12), transparent 35%);">
+    {{-- Page style "site gîte" (accueil voyageurs) --}}
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Dashboard') }}
+        </h2>
+    </x-slot>
+    <div class="bg-gradient-to-b from-amber-50/70 via-white to-white">
+            {{-- Hero voyageur --}}
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+                <div class="absolute inset-0 opacity-70 pointer-events-none" style="background-image: radial-gradient(circle at 20% 20%, rgba(245,158,11,0.25), transparent 40%), radial-gradient(circle at 80% 30%, rgba(244,63,94,0.18), transparent 40%), radial-gradient(circle at 50% 90%, rgba(59,130,246,0.12), transparent 35%);">
             </div>
 
             <div class="relative p-6 md:p-10">
@@ -22,19 +28,19 @@
                     </div>
 
                     <div class="w-full lg:w-[340px]">
-                        <div class="bg-white/70 dark:bg-[#161615]/70 backdrop-blur rounded-xl border border-gray-100 dark:border-gray-800 p-4">
-                            <div class="flex items-center justify-between gap-4">
-                                <div>
-                                    <p class="text-sm text-gray-500 dark:text-gray-400">Gîtes actifs</p>
-                                    <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ $gites->count() }}</p>
+                            <div class="bg-white/70 dark:bg-[#161615]/70 backdrop-blur rounded-xl border border-gray-100 dark:border-gray-800 p-4">
+                                <div class="flex items-center justify-between gap-4">
+                                    <div>
+                                        <p class="text-sm text-gray-500 dark:text-gray-400">Gîtes actifs</p>
+                                        <p class="text-2xl font-semibold text-gray-900 dark:text-white">{{ $gites->count() }}</p>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 dark:bg-amber-500/20 flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-amber-700 dark:text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 11l9-8 9 8v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V11z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 22V12h6v10" />
+                                        </svg>
+                                    </div>
                                 </div>
-                                <div class="w-12 h-12 rounded-xl bg-amber-500/15 dark:bg-amber-500/20 flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-amber-700 dark:text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 11l9-8 9 8v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V11z" />
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 22V12h6v10" />
-                                    </svg>
-                                </div>
-                            </div>
 
                             @if(!empty($isAdmin) && $isAdmin)
                                 <div class="mt-4">

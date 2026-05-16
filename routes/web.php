@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Models\Gite;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
+
 
 Route::get('/', function () {
     $gites = Gite::query()
@@ -15,13 +17,13 @@ Route::get('/', function () {
         'gites' => $gites,
         'isAdmin' => Auth::check() && Auth::user()->email === config('app.admin_email', 'admin@example.com'),
     ]);
-
 });
-
 
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -30,7 +32,10 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
+
     Route::resource('gites', \App\Http\Controllers\Admin\GiteController::class);
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
+
+;
