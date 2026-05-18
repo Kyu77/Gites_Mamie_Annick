@@ -151,13 +151,13 @@
 
                                 <div class="mt-5 flex flex-col gap-2">
                                     <a
-                                        href="#"
-                                        class="w-full inline-flex items-center justify-center px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-900/60 text-gray-700 dark:text-gray-200 text-sm font-semibold border border-gray-200 dark:border-gray-700 cursor-not-allowed"
-                                        aria-disabled="true"
+                                        href="{{ route('gites.show', $gite->id) }}"
+                                        class="w-full inline-flex items-center justify-center px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold border border-indigo-600 transition"
                                     >
-                                        Détails (bientôt)
+                                        Détails
                                     </a>
                                 </div>
+
                             </div>
                         </div>
                     @endforeach

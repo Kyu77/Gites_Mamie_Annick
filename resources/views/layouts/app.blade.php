@@ -26,6 +26,13 @@
                     </div>
                 </header>
             @endisset
+            @if (session('success'))
+            <div class="fixed top-20 left-1/2 transform -translate-x-1/2 z-50">
+                <div class="bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg">
+                    {{ session('success') }}
+                </div>
+            </div>
+    @endif
 
             <!-- Page Content -->
             <main>

@@ -31,25 +31,22 @@ class GiteController extends Controller
     /**
      * Update the specified gite in storage.
      */
-    public function update(Request $request, Gite $gite): RedirectResponse
-    {
-        $validated = $request->validate([
-            'nom' => 'required|string|max:255',
-            'slug' => 'required|string|max:255|unique:gites,slug,' . $gite->id,
-            'description' => 'required|string',
-            'prix_nuit' => 'required|numeric|min:0',
-            'capacite' => 'required|integer|min:1',
-            'lien_abritel' => 'nullable|url',
-            'photos' => 'nullable|array',
-            'is_active' => 'boolean',
-        ]);
+public function update(Request $request, Gite $gite): RedirectResponse
+{
+    $files = $request->file('photos');
 
-        $gite->update($validated);
+    $uploadedPaths = \App\Support\GitePhotoUploader::store($files);
 
-        return redirect()->route('admin.gites.index')
-            ->with('success', 'Gîte mis à jour avec succès.');
-    }
+    $existing = $gite->photos ?? [];
 
+    $gite->update([
+        'photos' => array_merge($existing, $uploadedPaths),
+    ]);
+
+    return redirect()->route('admin.gites.index')
+        ->with('success', 'Gîte mis à jour avec succès.');
+}
+     
     /**
      * Show the form for creating a new gite.
      */
@@ -70,11 +67,26 @@ class GiteController extends Controller
             'prix_nuit' => 'required|numeric|min:0',
             'capacite' => 'required|integer|min:1',
             'lien_abritel' => 'nullable|url',
-            'photos' => 'nullable|array',
+
+            // Upload images
+            'photos' => 'nullable',
+            'photos.*' => 'image|mimes:jpeg,jpg,png,webp,gif|max:5120',
+
             'is_active' => 'boolean',
         ]);
 
+        $files = $request->file('photos', []);
+
+$uploadedPaths = [];
+
+if (!empty($files)) {
+    $uploadedPaths = \App\Support\GitePhotoUploader::store($files);
+}
+
+        $validated['photos'] = array_values($uploadedPaths);
+
         Gite::create($validated);
+
 
         return redirect()->route('admin.gites.index')
             ->with('success', 'Gîte créé avec succès.');

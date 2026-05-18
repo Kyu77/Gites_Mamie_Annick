@@ -12,7 +12,8 @@
     <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
         <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
             <div class="p-6">
-                <form method="POST" action="{{ route('admin.gites.store') }}">
+                <form method="POST" action="{{ route('admin.gites.store') }}" enctype="multipart/form-data">
+
                     @csrf
 
                     <!-- Nom -->
@@ -59,11 +60,11 @@
 
                     <!-- Photos -->
                     <div class="mt-4">
-                        <x-input-label for="photos" :value="'Photos (JSON array ex: ["photo1.jpg", "photo2.jpg"])'" />
-                        <textarea id="photos" class="block mt-1 w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500" name="photos" rows="3">{{ old('photos') }}</textarea>
-                        <p class="mt-1 text-sm text-gray-500">Format JSON: ["image1.jpg", "image2.jpg"]</p>
-                        <x-input-error :messages="$errors->get('photos')" class="mt-2" />
+                        <x-input-label :for="'photos'" :value="'Photos'" />
+                        <x-upload-photos name="photos" label="Ajouter des photos" />
+                        <x-input-error :messages="$errors->get('photos.*')" class="mt-2" />
                     </div>
+
 
                     <!-- Is active -->
                     <div class="mt-4">

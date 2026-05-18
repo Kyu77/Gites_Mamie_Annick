@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\GitePublicController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Gite;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
 
 
 
@@ -24,8 +26,10 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 
+Route::get('/gites/{gite}', [GitePublicController::class, 'show'])->name('gites.show');
 
 Route::middleware('auth')->group(function () {
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
