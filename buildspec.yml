@@ -1,0 +1,31 @@
+version: 0.1
+
+environment_variables:
+  plaintext:
+    APP_ENV: production
+    APP_DEBUG: false
+    APP_KEY: base64:change_me
+
+phases:
+  pre_build:
+    commands:
+      - echo Installing dependencies
+      - sudo apt update
+      - sudo apt install -y php php-cli php-fpm unzip curl git
+      - curl -sS https://getcomposer.org/installer | php
+      - sudo mv composer.phar /usr/local/bin/composer
+      - composer install
+
+  build:
+    commands:
+      - echo Building Laravel application
+      - php artisan config:cache
+      - php artisan route:cache
+
+  post_build:
+    commands:
+      - echo Build completed on `date`
+
+artifacts:
+  files:
+    - '**/*'

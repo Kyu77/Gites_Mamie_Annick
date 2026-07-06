@@ -1,0 +1,40 @@
+version: 0.0
+os: linux
+
+files:
+  - source: /
+    destination: /home/ubuntu/project-space/
+
+permissions:
+  - object: /home/ubuntu/project-space
+    owner: ubuntu
+    group: ubuntu
+
+hooks:
+  BeforeInstall:
+    - location: scripts/clean_instance.sh
+      timeout: 300
+      runas: ubuntu
+
+  AfterInstall:
+    - location: scripts/instance_os_dependencies.sh
+      timeout: 300
+      runas: ubuntu
+
+    - location: scripts/laravel_dependencies.sh
+      timeout: 300
+      runas: ubuntu
+
+    - location: scripts/nginx.sh
+      timeout: 300
+      runas: ubuntu
+
+  ApplicationStop:
+    - location: scripts/stop_app.sh
+      timeout: 300
+      runas: ubuntu
+
+  ApplicationStart:
+    - location: scripts/start_app.sh
+      timeout: 300
+      runas: ubuntu
